@@ -20,14 +20,21 @@ logger = logging.getLogger(__name__)
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
-    settings.upload_dir.mkdir(parents=True, exist_ok=True)
-    db = SessionLocal()
     try:
+        settings.upload_dir.mkdir(parents=True, exist_ok=True)
+    except Exception as exc:
+        logger.warning(f"Upload directory setup skipped: {exc}")
+
+    try:
+        db = SessionLocal()
         seed_initial_super_admin(db)
     except Exception as exc:
         logger.warning(f"Seed super admin skipped or failed during startup: {exc}")
     finally:
-        db.close()
+        try:
+            db.close()
+        except Exception:
+            pass
     yield
 
 
@@ -47,8 +54,12 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-settings.upload_dir.mkdir(parents=True, exist_ok=True)
-app.mount("/uploads", StaticFiles(directory=settings.upload_dir), name="uploads")
+try:
+    settings.upload_dir.mkdir(parents=True, exist_ok=True)
+    if settings.upload_dir.exists():
+        app.mount("/uploads", StaticFiles(directory=settings.upload_dir), name="uploads")
+except Exception as exc:
+    logger.warning(f"Could not mount static uploads directory: {exc}")
 
 
 @app.exception_handler(StarletteHTTPException)
