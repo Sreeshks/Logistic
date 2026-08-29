@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const BASE_URL = import.meta.env.VITE_API_BASE_URL || 'https://logistic-16v2.onrender.com/api/v1';
+const BASE_URL = import.meta.env.VITE_API_BASE_URL || 'https://logisticbackend.vercel.app/api/v1';
 
 export const apiClient = axios.create({
   baseURL: BASE_URL,
