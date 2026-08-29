@@ -89,4 +89,16 @@ async def unhandled_exception_handler(_: Request, exc: Exception) -> JSONRespons
     )
 
 
+@app.get("/", summary="Root endpoint")
+def root_endpoint() -> dict:
+    return {
+        "status": "online",
+        "message": "Logistics API is running successfully",
+        "docs": "/docs",
+        "version": "1.0.0",
+    }
+
+
 app.include_router(api_router, prefix="/api/v1")
+app.include_router(api_router, prefix="/v1")
+
