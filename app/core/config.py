@@ -13,7 +13,12 @@ class Settings(BaseSettings):
     secret_key: str = Field(min_length=16)
     access_token_expire_minutes: int = Field(default=30, gt=0)
     refresh_token_expire_days: int = Field(default=7, gt=0)
-    cors_origins: list[str] = ["http://localhost:3000", "http://localhost:5173"]
+    cors_origins: list[str] = [
+        "http://localhost:3000",
+        "http://localhost:5173",
+        "http://localhost:5174",
+        "http://localhost:3001",
+    ]
     upload_dir: Path = Path("uploads")
     max_upload_size_mb: int = Field(default=50, gt=0)
 
