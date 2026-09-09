@@ -1385,7 +1385,7 @@ export const HomePage: React.FC = () => {
                       Need customs clearance or delivery assistance?
                     </p>
                     <a
-                      href={`https://wa.me/96895318182?text=Hello%20White%20Star%20Cargo%2C%20I%20am%20inquiring%20about%20waybill%20number%20${encodeURIComponent(trackResult.tracking_number)}`}
+                      href={`https://wa.me/${(companyInfo?.whatsapp || companyInfo?.phone || '').replace(/[^0-9]/g, '')}?text=Hello%20White%20Star%20Cargo%2C%20I%20am%20inquiring%20about%20waybill%20number%20${encodeURIComponent(trackResult.tracking_number)}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl shadow-md transition-colors"
@@ -1426,7 +1426,7 @@ export const HomePage: React.FC = () => {
                       Close & Try Again
                     </button>
                     <a
-                      href="https://wa.me/96895318182?text=Hello%2C%20I%20need%20help%20tracking%20my%20cargo%20shipment."
+                      href={`https://wa.me/${(companyInfo?.whatsapp || companyInfo?.phone || '').replace(/[^0-9]/g, '')}?text=Hello%2C%20I%20need%20help%20tracking%20my%20cargo%20shipment.`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="px-5 py-2.5 bg-primary hover:bg-primary/90 text-white text-xs font-bold rounded-xl shadow-md transition"
