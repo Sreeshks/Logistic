@@ -40,6 +40,7 @@ DATABASE_URL=sqlite:///./logistics.db
 
 SECRET_KEY=local-development-only-change-before-deployment
 ACCESS_TOKEN_EXPIRE_MINUTES=30
+
 REFRESH_TOKEN_EXPIRE_DAYS=7
 
 CORS_ORIGINS=http://localhost:3000,http://localhost:5173
