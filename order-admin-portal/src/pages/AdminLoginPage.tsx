@@ -9,8 +9,8 @@ export const AdminLoginPage: React.FC = () => {
   const location = useLocation();
   const from = (location.state as any)?.from?.pathname || '/orders';
 
-  const [email, setEmail] = useState('admin@example.com');
-  const [password, setPassword] = useState('');
+  const [email, setEmail] = useState('admin@logistics.com');
+  const [password, setPassword] = useState('AdminPassword123!');
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -89,7 +89,7 @@ export const AdminLoginPage: React.FC = () => {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="admin@example.com"
+                  placeholder="admin@logistics.com"
                   className="w-full bg-white border border-slate-300 rounded-xl pl-10 pr-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition-all"
                 />
               </div>
