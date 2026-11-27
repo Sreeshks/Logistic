@@ -23,7 +23,7 @@ class Settings(BaseSettings):
     max_upload_size_mb: int = Field(default=50, gt=0)
 
     # Supabase Cloud Storage & Project Integration
-    supabase_url: str | None = "https://fhvlgotshslsawgfagea.supabase.co"
+    supabase_url: str | None = None
     supabase_key: str | None = None
     supabase_bucket: str = "Logi"
 

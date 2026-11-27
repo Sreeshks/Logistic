@@ -13,12 +13,13 @@ services:
         value: "production"
       - key: DEBUG
         value: "false"
+      # Secrets are set in the Render dashboard, never committed here.
       - key: DATABASE_URL
-        value: "postgresql://postgres.fhvlgotshslsawgfagea:Sreeshorwot%40123@aws-0-ap-southeast-2.pooler.supabase.com:6543/postgres"
+        sync: false
       - key: SUPABASE_URL
-        value: "https://fhvlgotshslsawgfagea.supabase.co"
+        sync: false
       - key: SUPABASE_KEY
-        value: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZodmxnb3RzaHNsc2F3Z2ZhZ2VhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODY0NTM3MjEsImV4cCI6MjEwMjAyOTcyMX0.31K1r5oVOhxYOK-rDhh6L03mO3V48hdZNO9NetOVnN4"
+        sync: false
       - key: SUPABASE_BUCKET
         value: "Logi"
       - key: SECRET_KEY
